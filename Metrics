@@ -1,0 +1,98 @@
+📊 Key Metrics You Can Track in a Flask Application
+1. Request Metrics
+Request count → How many requests your app handles per second/minute.
+
+Response time / latency → Average time taken to serve a request.
+
+Error rate → Percentage of requests returning 4xx/5xx errors.
+
+Endpoint usage → Which routes (/login, /dashboard) are most frequently hit.
+
+2. User Metrics
+Active users → How many unique users are logged in.
+
+Login success vs failure → Track failed logins (bad password, invalid OAuth).
+
+Session duration → How long users stay logged in.
+
+Retention → How often users return.
+
+3. Database Metrics (SQLAlchemy)
+Query count per request → Detect inefficient endpoints.
+
+Slow queries → Queries taking longer than a threshold.
+
+Connection pool usage → How many DB connections are open.
+
+Errors → Failed queries, transaction rollbacks.
+
+4. System Metrics
+CPU usage → How much processing power Flask is consuming.
+
+Memory usage → RAM consumption per request.
+
+Disk I/O → If you’re writing logs or files.
+
+Network throughput → Data sent/received.
+
+5. Authentication Metrics
+OAuth vs password logins → Ratio of login methods.
+
+JWT issuance count → How many tokens are generated.
+
+Token expiration / refresh rates → How often users need new tokens.
+
+🛠️ How to Check These Metrics
+1. Flask Built-in Logging
+Use app.logger to log request times, errors, and custom events.
+
+Example:
+
+python
+import time
+from flask import request
+
+@app.before_request
+def start_timer():
+    request.start_time = time.time()
+
+@app.after_request
+def log_request(response):
+    duration = time.time() - request.start_time
+    app.logger.info(f"{request.method} {request.path} took {duration:.2f}s")
+    return response
+    
+2. Monitoring Tools
+Prometheus + Grafana → Collect metrics and visualize dashboards.
+
+Flask-Prometheus → Simple integration for request/response metrics.
+
+New Relic / Datadog → Cloud monitoring services.
+
+Sentry → Error tracking and performance monitoring.
+
+3. Database Profiling
+Use SQLAlchemy’s echo=True to log queries.
+
+Or integrate Flask-SQLAlchemy events to measure query times.
+
+4. Custom Metrics
+Track login attempts, JWT issuance, or API usage by incrementing counters in Redis or a DB.
+
+Example:
+
+python
+login_attempts += 1
+jwt_tokens_issued += 1
+🎯 Summary
+Sessions/Users: Track logins, active users, retention.
+
+Requests: Count, latency, error rate, endpoint usage.
+
+Database: Query count, slow queries, connection pool.
+
+System: CPU, memory, network.
+
+Auth: OAuth vs password logins, JWT issuance, refresh rates.
+
+You can check these with Flask logging, Prometheus/Grafana, or cloud tools like Datadog/Sentry.
